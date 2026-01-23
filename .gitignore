@@ -15,3 +15,7 @@ credentials.json
 
 # Static files
 staticfiles/
+
+# Local files and directories
+*.local
+*.local.*
