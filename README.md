@@ -1,44 +1,58 @@
 # GradeCheck
 
-This app allows students to check their scores stored in a google sheets spreadsheet,
-without giving direct access to it.
+This app allows educators to share scores from a Google spreadsheet without giving students direct access to it.
+
+> [!WARNING]
+>
+> This project is in the early stages of development. Breaking changes may occur.
+
+## Features
+
+<!-- Commented features are planned-->
+<!--
+- Groups and permissions - mutiple sheets, educators and classes can be added.
+- Multi-language support - currently supports English and Latvian. Administrators can set the default and available languages.
+- Accessibility - 100% accessibility score on [Google Lighthouse](https://developer.chrome.com/docs/lighthouse/overview). Tested with a screen reader.
+- Maintainability - easy to update to a newer version.
+-->
 
 ## Setup
 
-### Development
+Quick setup instructions for Linux.
+For more detailed instructions, see the [documentation](docs/).
 
-- `python -m venv venv`
-- `source venv/bin/activate`
-- `pip install -r requirements.txt`
-- `python manage.py createsuperuser`
-- `python manage.py collectstatic`
-- `python manage.py runserver`
-
-### Production (Docker on Debian 12)
-
-- Install requirements
-	- Git `sudo apt install git`
-	- [Docker](https://docs.docker.com/engine/install/debian/)
-		- Get docker compose `sudo apt install docker-compose`
-		- Enable docker `sudo systemctl enable docker`
-		- Start docker `sudo systemctl start docker`
-		- Add user to docker group `sudo usermod -aG docker $USER`
-- Clone the repository `git clone https://github.com/tgrants/grade-check.git`
-- Download and place your `credentials.json` in this directory
+- Prepare [Google sheets](https://workspace.google.com/products/sheets/)
+	- Create a project in [Google Cloud console](https://console.cloud.google.com)
+		- Enable Google Sheets API
+		- Create a service account
+		- Download and place your `credentials.json` in this directory
+	- Create your sheet (see [docs/sheet-format.md](docs/sheet-format.md))
+		- Share it with the service account
+- Clone this repository `git clone https://github.com/tgrants/gradecheck.git`
 - Set environment variables
 	- Copy template `cp .env.example .env`
-	- Edit it `nano .env`
-		- if `DJANGO_SECRET_KEY` is left empty, it will get generated when the app is run for the first time
-- Build and start container `docker-compose up --build`
-	- Add `-d` flag to run in background
-- Open container shell `docker exec -it <web container> sh`
-	- Apply migrations `python manage.py migrate`
-	- Create super user `python manage.py createsuperuser`
+	- Edit it `nano .env` (see the [environment variable documentation](docs/enviornment-variables.md))
+- Install [Docker](https://docs.docker.com/engine/install/debian/)
+	- Get docker compose `sudo apt install docker-compose`
+	- Enable docker `sudo systemctl enable docker`
+	- Start docker `sudo systemctl start docker`
+	- Add user to docker group `sudo usermod -aG docker $USER`
+- Build and start container
+	- Development: `docker-compose -f docker-compose.dev.yml up --build`
+	- Production: `docker-compose up --build`
+		- Add `-d` flag to run in background
+
+## Updating
+
+- Read the [changelogs](https://github.com/tgrants/gradecheck/releases)
+- Pull the latest changes `git pull`
+- Make sure `.env` has the same values as `.env.example`
+- Rebuild the containers
 
 ## Contributing
 
 Contributions are welcome.
-For more information see [`CONTRIBUTING.md`](CONTRIBUTING.md).
+For more information see [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## License
 

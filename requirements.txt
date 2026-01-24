@@ -3,5 +3,6 @@ google-api-python-client
 google-auth
 google-auth-oauthlib
 gunicorn
-python-decouple
+psycopg2-binary
+pylint
 python-dotenv
