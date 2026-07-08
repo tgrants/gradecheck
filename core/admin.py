@@ -1,6 +1,7 @@
 from django import forms
 from django.contrib import admin, messages
 from django.contrib.admin.models import LogEntry, ADDITION
+from django.contrib.auth.admin import UserAdmin
 from django.contrib.auth.models import User
 from django.contrib.contenttypes.models import ContentType
 from django.db import transaction
@@ -16,7 +17,7 @@ class BulkUserUploadForm(forms.Form):
 
 admin.site.unregister(User)
 
-class CustomUserAdmin(admin.ModelAdmin):
+class CustomUserAdmin(UserAdmin):
 	change_list_template = "admin/bulk_user_changelist.html"
 
 	def get_urls(self):
