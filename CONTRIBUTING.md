@@ -30,6 +30,10 @@ main
 - **Features**: `feat/short-description` (e.g., `feat/self-destruct-button`)
 - **Fixes**: `fix/short-description` (e.g., `fix/remove-unhinged-comments`)
 
+## Commits
+
+When naming commits, you should follow our adaptation of [Conventional Commits](docs/conventional-commits.md).
+
 ## Workflow
 
 - Create a branch for your changes
